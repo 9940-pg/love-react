@@ -1,0 +1,205 @@
+.slidePage {
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  padding: 0 80px;
+  position: relative;
+}
+
+/* Background glow */
+.slidePage::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+  top: -150px;
+  left: -150px;
+  animation: floatBg 12s infinite alternate ease-in-out;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+
+/* Floating Hearts */
+.floatingHearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floatingHearts span {
+  position: absolute;
+  bottom: -40px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  background: #ff2f68;
+  transform: rotate(45deg);
+  animation: floatUp var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0.6;
+}
+
+.floatingHearts span::before,
+.floatingHearts span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.floatingHearts span::before {
+  top: -50%;
+  left: 0;
+}
+
+.floatingHearts span::after {
+  left: -50%;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Container */
+.creditsContainer {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Rolling */
+.creditsRoll {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  width: 100%;
+}
+
+/* Card */
+.creditItem {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 0 50px rgba(255, 105, 180, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  max-width: 420px;
+  width: 100%;
+  height: 250px;
+  color: white;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.creditItem:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 80px rgba(255, 255, 255, 0.6);
+}
+
+.zig-left {
+  align-self: flex-start;
+  margin-left: 150px;
+}
+
+.zig-right {
+  align-self: flex-end;
+  margin-right: 150px;
+}
+
+/* Image */
+.creditItem img {
+  border-radius: 30px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slowZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+/* Text */
+.creditItem p {
+  margin: 0;
+  text-align: center;
+  font-weight: 500;
+  font-family: 'Baloo 2', cursive;
+}
+
+/* Typing cursor */
+.typingText::after {
+  content: "|";
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* 📱 Mobile Landscape Only */
+@media (max-width: 932px) and (orientation: landscape) {
+
+  .slidePage {
+    padding: 0 40px;
+    align-items: center;
+  }
+
+  .creditsContainer {
+    height: 100vh;
+  }
+
+  .creditsRoll {
+    gap: 40px;
+  }
+
+  .creditItem {
+    max-width: 300px;
+    height: 180px;
+    font-size: 16px;
+    padding: 20px;
+  }
+
+  .zig-left {
+    margin-left: 5%;
+  }
+
+  .zig-right {
+    margin-right: 5%;
+  }
+
+  .creditItem img {
+    border-radius: 20px;
+  }
+}

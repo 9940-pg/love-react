@@ -1,0 +1,341 @@
+.proposalPage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ff4d6d,#ff9a9e);
+  text-align: center;
+  overflow: hidden;
+}
+
+.proposalPage h1{
+  color: white;
+  font-size: 40px;
+    font-family:'Baloo 2', cursive;
+}
+
+.proposalPage h2{
+  color: white;
+    font-family:'Baloo 2', cursive;
+
+}
+
+.proposalPage h1,
+.proposalPage h2 {
+  color: #fff8f8;
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+}
+
+
+/* buttons wrapper */
+.buttons {
+  margin-top: 40px;
+  display: flex;
+  gap: 40px;
+}
+
+/* HERO STYLE BUTTON */
+.touchBtn{
+  padding:16px 38px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ff2f68,#ff6fa5);
+  color:white;
+  font-size:19px;
+  font-weight:600;
+  font-family:'Baloo 2', cursive;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.35s;
+  box-shadow:0 6px 18px rgba(255,0,90,.35);
+  position:relative;
+  overflow:hidden;
+  outline:none;
+}
+
+/* remove focus border */
+.touchBtn:focus{
+  outline:none;
+  box-shadow:0 0 0 transparent;
+}
+
+/* shine layer */
+.touchBtn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-100%);
+  transition:.6s;
+}
+
+/* hover effect */
+.touchBtn:hover{
+  transform:scale(1.08);
+  box-shadow:0 14px 35px rgba(255,0,90,.45);
+}
+
+.touchBtn:hover::before{
+  transform:translateX(100%);
+}
+
+/* click effect */
+.touchBtn:active{
+  transform:scale(.96);
+  box-shadow:0 4px 12px rgba(0,0,0,.3) inset;
+}
+
+/* NO button needs position for movement */
+.noBtn{
+  position:relative;
+}
+
+
+.success {
+  background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+  animation: bgPulse 6s ease-in-out infinite;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes bgPulse {
+  0%,100% { background: linear-gradient(135deg,#ff4d6d,#ff9a9e); }
+  50% { background: linear-gradient(135deg,#ff6fa5,#ffc2d1); }
+}
+
+/* FULL SCREEN HEART CONTAINER */
+.floatingHearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* HEART BASE */
+.floatingHearts span {
+  position: absolute;
+  bottom: -40px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  background: #ff2f68;
+  transform: rotate(45deg);
+  animation: floatUp var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0.8;
+}
+
+/* Heart shape circles */
+.floatingHearts span::before,
+.floatingHearts span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.floatingHearts span::before {
+  top: -50%;
+  left: 0;
+}
+
+.floatingHearts span::after {
+  left: -50%;
+  top: 0;
+}
+
+/* FLOAT ANIMATION */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.popText::after,
+.subText::after {
+  content: "|";
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+.popText {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 6px 25px rgba(255, 255, 255, 0.6);
+  animation: fadeInUp 1s ease forwards;
+}
+
+.subText {
+  font-size: 22px;
+  margin-top: 20px;
+  max-width: 700px;
+  line-height: 1.6;
+  text-shadow: 0 4px 18px rgba(255, 255, 255, 0.4);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+/* 💍 Success Ring */
+.ringSuccess {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+/* Spin only once */
+.spinNow {
+  animation: successSpin 1.3s ease forwards;
+}
+
+@keyframes successSpin {
+  0% {
+    transform: rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  40% {
+    transform: rotate(360deg) scale(1.4);
+    opacity: 1;
+    filter: drop-shadow(0 0 15px gold);
+  }
+
+  70% {
+    transform: rotate(720deg) scale(1.1);
+  }
+
+  100% {
+    transform: rotate(720deg) scale(1);
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.6));
+  }
+}
+
+
+/* 📱 Mobile Landscape Optimization */
+@media (max-width: 932px) and (orientation: landscape) {
+
+  .proposalPage {
+    padding: 20px;
+  }
+
+  .popText {
+    font-size: 26px;
+  }
+
+  .subText {
+    font-size: 16px;
+    max-width: 90%;
+    line-height: 1.4;
+  }
+
+  .buttons {
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .touchBtn {
+    padding: 12px 26px;
+    font-size: 16px;
+  }
+}
+
+/* ❤️ BIG HEART */
+.bigHeartWrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.bigHeart {
+  width: 150px;
+  height: 150px;
+  background: #ff2f68;
+  transform: rotate(45deg) scale(0);
+  animation: heartGrow 1.2s ease forwards;
+  position: relative;
+}
+
+.bigHeart::before,
+.bigHeart::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.bigHeart::before {
+  top: -75px;
+  left: 0;
+}
+
+.bigHeart::after {
+  left: -75px;
+  top: 0;
+}
+
+@keyframes heartGrow {
+  0% {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(45deg) scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* 💥 PARTICLE EXPLOSION */
+.heartParticles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+}
+
+.heartParticles span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #ff2f68;
+  border-radius: 50%;
+  animation: explode 0.9s ease forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(0.3);
+    opacity: 0;
+  }
+}
